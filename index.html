@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Work Allegro — 見て終わりにしない。</title>
+  <meta name="description" content="現場の Excel 操作を、本物に近い表で手を動かし、短い反復で定着させる。動画視聴でも関数暗記でもない、Excel 版の実践学習。" />
+  <meta name="theme-color" content="#0E0B21" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="canonical" href="https://kentoaine.github.io/work-allegro-lp/" />
+  <meta property="og:title" content="Work Allegro — 見て終わりにしない。" />
+  <meta property="og:description" content="現場の Excel 操作を、手で定着させる。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kentoaine.github.io/work-allegro-lp/" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --color-ink-950: #0E0B21;
+      --color-navy-900: #12173F;
+      --color-navy-800: #0B1B2B;
+      --color-indigo-700: #312265;
+      --color-purple-600: #442B83;
+      --color-lavender-500: #887DDD;
+      --color-blue-500: #7491D0;
+      --color-teal-500: #3EC5AD;
+      --color-teal-600: #2BB49A;
+      --color-magenta-500: #C94EB9;
+      --color-coral-500: #E97660;
+      --color-white: #FFFFFF;
+      --color-cloud-50: #F8FAFF;
+      --color-cloud-200: #D9E4E8;
+      --color-slate-500: #536673;
+      --gradient-midnight: linear-gradient(135deg, #0E0B21 0%, #12173F 42%, #312265 72%, #442B83 100%);
+      --gradient-flow: linear-gradient(90deg, #3EC5AD 0%, #887DDD 52%, #C94EB9 100%);
+      --text-primary: #FFFFFF;
+      --text-secondary: #D9E4E8;
+      --accent-action: #3EC5AD;
+      --accent-research: #887DDD;
+      --border-subtle: rgba(217, 228, 232, 0.16);
+      --shadow-card: 0 18px 48px rgba(14, 11, 33, 0.45);
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: "Noto Sans JP", Inter, system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.8;
+      background: var(--gradient-midnight);
+      background-attachment: fixed;
+      color: var(--text-primary);
+    }
+    .orbit {
+      position: fixed;
+      width: min(90vw, 720px);
+      aspect-ratio: 1;
+      left: 58%;
+      top: -18%;
+      border: 1px solid color-mix(in srgb, var(--color-lavender-500) 26%, transparent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orbit::after {
+      content: "";
+      position: absolute;
+      inset: 56px;
+      border: 1px solid color-mix(in srgb, var(--color-blue-500) 18%, transparent);
+      border-radius: 50%;
+    }
+    .skip {
+      position: absolute;
+      left: 12px; top: 12px; z-index: 30;
+      padding: 8px 14px; border-radius: 999px;
+      background: var(--color-white); color: var(--color-navy-800);
+      font-weight: 600; text-decoration: none;
+      transform: translateY(-140%);
+    }
+    .skip:focus { transform: none; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; min-height: 64px; padding: 10px 24px;
+      background: color-mix(in srgb, var(--color-navy-800) 72%, transparent);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      box-shadow: 0 1px 0 var(--border-subtle);
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: inherit; text-decoration: none; font-weight: 700; letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 22px; height: 22px; border-radius: 6px;
+      background:
+        linear-gradient(var(--color-teal-500), var(--color-teal-500)) 0 0 / 10px 10px no-repeat,
+        linear-gradient(var(--color-navy-900), var(--color-navy-900)) 12px 0 / 10px 10px no-repeat,
+        linear-gradient(var(--color-navy-900), var(--color-navy-900)) 0 12px / 10px 10px no-repeat,
+        linear-gradient(var(--color-indigo-700), var(--color-indigo-700)) 12px 12px / 10px 10px no-repeat;
+    }
+    .nav {
+      display: flex; align-items: center; gap: 22px;
+    }
+    .nav a {
+      color: var(--text-secondary); text-decoration: none; font-size: 13px; font-weight: 600;
+    }
+    .nav a:hover { color: var(--text-primary); }
+    .wrap {
+      position: relative; z-index: 1;
+      width: min(1040px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+    .hero { padding: 72px 0 88px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+      gap: 48px;
+      align-items: center;
+    }
+    .label {
+      margin: 0 0 14px;
+      color: var(--color-teal-500);
+      font-family: Inter, sans-serif;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; line-height: 1.4;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      line-height: 1.04; letter-spacing: -0.03em; font-weight: 700;
+    }
+    h1 span { display: block; }
+    .lede {
+      margin: 18px 0 0;
+      color: var(--text-secondary);
+      font-size: 18px; line-height: 1.8; max-width: 34em;
+    }
+    .flow {
+      display: block; width: 120px; height: 2px; margin: 28px 0 0;
+      border: 0; background: var(--gradient-flow);
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; min-width: 44px; padding: 12px 22px;
+      border-radius: var(--radius-md); border: 1px solid transparent;
+      text-decoration: none; font-weight: 700; letter-spacing: -0.01em;
+      touch-action: manipulation;
+      transition: transform 120ms ease-out, border-color 200ms var(--ease);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn.primary { background: var(--accent-action); color: var(--color-ink-950); }
+    .btn.primary:hover { border-color: var(--color-lavender-500); }
+    .btn.secondary {
+      background: transparent; color: var(--text-primary);
+      border-color: color-mix(in srgb, var(--accent-research) 42%, transparent);
+    }
+    .btn.secondary:hover { border-color: var(--accent-action); }
+    .btn:focus-visible, .nav a:focus-visible, .brand:focus-visible {
+      outline: 2px solid var(--accent-action); outline-offset: 3px;
+    }
+    .hint {
+      margin: 16px 0 0;
+      color: var(--text-secondary); font-size: 13px; letter-spacing: 0.02em;
+    }
+    .sheet {
+      border-radius: var(--radius-lg); overflow: hidden;
+      border: 1px solid var(--color-cloud-200);
+      background: var(--color-cloud-50); color: var(--color-navy-800);
+      box-shadow: var(--shadow-card);
+    }
+    .sheet-fx {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 12px; background: var(--color-white);
+      font-size: 12px; font-weight: 600; color: var(--color-slate-500);
+      letter-spacing: 0.04em; border-bottom: 1px solid var(--color-cloud-200);
+    }
+    .sheet-fx b {
+      display: inline-flex; width: 28px; height: 22px;
+      align-items: center; justify-content: center;
+      border-radius: 4px; background: var(--color-cloud-50);
+      border: 1px solid var(--color-cloud-200);
+      font-style: italic; font-family: Inter, sans-serif; color: var(--color-blue-500);
+    }
+    .sheet-fx span { font-weight: 500; color: var(--color-navy-800); font-family: Inter, sans-serif; }
+    .sheet-grid {
+      display: grid; grid-template-columns: 28px repeat(4, 1fr);
+      font-size: 13px; font-family: Inter, "Noto Sans JP", sans-serif;
+    }
+    .sheet-grid > * {
+      padding: 9px 8px;
+      border-right: 1px solid var(--color-cloud-200);
+      border-bottom: 1px solid var(--color-cloud-200);
+    }
+    .hd { background: var(--color-white); color: var(--color-slate-500); font-weight: 700; text-align: center; }
+    .sel { background: color-mix(in srgb, var(--color-teal-500) 22%, var(--color-white)); box-shadow: inset 0 0 0 2px var(--color-teal-600); }
+    section { padding: 88px 0; }
+    h2 {
+      margin: 0;
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      line-height: 1.15; letter-spacing: -0.02em; font-weight: 700;
+    }
+    .section-lede {
+      margin: 14px 0 0; color: var(--text-secondary); max-width: 36em; font-size: 17px;
+    }
+    .cards {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 36px;
+    }
+    .card {
+      background: var(--color-navy-800);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 200ms var(--ease);
+    }
+    .card:hover { border-color: color-mix(in srgb, var(--accent-action) 55%, var(--border-subtle)); }
+    .card b { display: block; margin-bottom: 8px; letter-spacing: -0.015em; }
+    .card p { margin: 0; color: var(--text-secondary); font-size: 14px; line-height: 1.7; }
+    .gap-note {
+      margin-top: 20px; font-size: 13px; color: var(--color-coral-500);
+    }
+    .evidence {
+      background: var(--color-cloud-50);
+      color: var(--color-navy-800);
+      border-radius: 28px;
+      padding: 56px 36px;
+    }
+    .evidence .label { color: var(--color-teal-600); }
+    .evidence .section-lede { color: var(--color-slate-500); }
+    .compare {
+      width: 100%; border-collapse: collapse; margin-top: 32px;
+      font-size: 15px;
+    }
+    .compare th, .compare td {
+      text-align: left; padding: 14px 12px;
+      border-bottom: 1px solid var(--color-cloud-200); vertical-align: top;
+    }
+    .compare th {
+      font-size: 12px; letter-spacing: 0.04em; color: var(--color-slate-500); font-weight: 700;
+    }
+    .compare td:last-child { font-weight: 600; }
+    .steps { counter-reset: step; display: grid; gap: 14px; margin-top: 36px; }
+    .steps li {
+      list-style: none; display: grid; grid-template-columns: 56px 1fr; gap: 16px;
+      padding: 20px; background: var(--color-navy-800);
+      border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);
+    }
+    .steps { padding: 0; }
+    .steps li::before {
+      counter-increment: step;
+      content: counter(step, decimal-leading-zero);
+      font-family: Inter, sans-serif; font-weight: 700; letter-spacing: 0.04em;
+      color: var(--color-teal-500); font-size: 13px; padding-top: 4px;
+    }
+    .steps h3 { margin: 0 0 4px; font-size: 1.05rem; letter-spacing: -0.015em; }
+    .steps p { margin: 0; color: var(--text-secondary); font-size: 14px; }
+    .split {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 36px;
+    }
+    .split .card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .close {
+      text-align: left;
+      padding: 96px 0 48px;
+    }
+    .close .actions { margin-top: 32px; }
+    footer {
+      position: relative; z-index: 1;
+      padding: 28px 24px 96px;
+      color: var(--text-secondary); font-size: 13px;
+    }
+    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    footer a { color: inherit; }
+    .dock {
+      display: none;
+      position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 12;
+    }
+    .dock .btn { width: 100%; box-shadow: var(--shadow-card); }
+    @media (max-width: 840px) {
+      .hero-grid, .cards, .split { grid-template-columns: 1fr; }
+      .nav .hide-sm { display: none; }
+      .hero { padding-top: 40px; }
+      .evidence { padding: 36px 20px; }
+      .dock { display: block; }
+      footer { padding-bottom: 120px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+      .btn:active { transform: none; }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      .topbar { background: var(--color-navy-800); backdrop-filter: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="orbit" aria-hidden="true"></div>
+  <a class="skip" href="#main">本文へ</a>
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Work Allegro</a>
+    <nav class="nav" aria-label="ページ内">
+      <a class="hide-sm" href="#why">なぜ</a>
+      <a class="hide-sm" href="#how">進め方</a>
+      <a class="hide-sm" href="#who">対象</a>
+      <a class="btn primary" href="https://work-allegro.kento-kaduno-lp.workers.dev">今日の一歩</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top">
+      <div class="hero-grid">
+        <div>
+          <p class="label">Practice</p>
+          <h1><span>見て終わりにしない。</span><span>表を、手で動かす。</span></h1>
+          <p class="lede">ショート動画の時短テクは、いいねで終わりやすい。Work Allegro は、現場の Excel 操作を本物に近いグリッドで反復し、手に残す。</p>
+          <hr class="flow" />
+          <div class="actions">
+            <a class="btn primary" href="https://work-allegro.kento-kaduno-lp.workers.dev">学習を始める</a>
+            <a class="btn secondary" href="#how">進め方を見る</a>
+          </div>
+          <p class="hint">Google、または名前とメールで入れます。学習の記録以外に使いません。</p>
+        </div>
+        <div class="sheet" aria-hidden="true">
+          <div class="sheet-fx"><b>fx</b><span>=SUM(B2:B4)</span></div>
+          <div class="sheet-grid">
+            <div class="hd"></div><div class="hd">A</div><div class="hd">B</div><div class="hd">C</div><div class="hd">D</div>
+            <div class="hd">1</div><div>月</div><div>売上</div><div>目標</div><div>差</div>
+            <div class="hd">2</div><div>4月</div><div>120</div><div>100</div><div>20</div>
+            <div class="hd">3</div><div>5月</div><div>95</div><div>100</div><div>-5</div>
+            <div class="hd">4</div><div>6月</div><div>140</div><div>100</div><div>40</div>
+            <div class="hd">5</div><div>合計</div><div class="sel">355</div><div></div><div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="wrap">
+        <p class="label">Gap</p>
+        <h2>学びたい気持ちはある。<br>手が動く器がない。</h2>
+        <p class="section-lede">関数の細かい書き方は、いまは調べれば足りる。残るのは、転記・照合・集計を速く、正確にやる操作そのもの。</p>
+        <div class="cards">
+          <article class="card">
+            <b>見て、忘れる</b>
+            <p>短い動画は入口になる。ただし再生だけでは、翌日の表では使えない。</p>
+          </article>
+          <article class="card">
+            <b>暗記しない</b>
+            <p>MOS の網羅や関数カタログではない。現場で繰り返す型だけを扱う。</p>
+          </article>
+          <article class="card">
+            <b>AI の隣に、手がある</b>
+            <p>調べるのは AI でよい。残すのは、セルを選び、参照し、確定する感覚。</p>
+          </article>
+        </div>
+        <p class="gap-note">効率化の時間はレッスンの想定短縮に基づく参考値。職場の実測ではない。</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="evidence">
+          <p class="label">Contrast</p>
+          <h2>動画講座でも、関数辞典でもない。</h2>
+          <p class="section-lede">入口はジョブ。出口は、ヒントなしで同じ型ができること。</p>
+          <table class="compare">
+            <thead>
+              <tr><th>よくある形</th><th>Work Allegro</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>再生して理解した気になる</td><td>表を動かし、同じ型を反復する</td></tr>
+              <tr><td>関数名から入る</td><td>「この顧客表を整えて」から入る</td></tr>
+              <tr><td>一度正解すれば終わり</td><td>ヒントあり → 要点 → なし、の減衰</td></tr>
+              <tr><td>スマホで長い数式を打つ</td><td>スマホは手順の選択。手打ちは求めない</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <p class="label">Flow</p>
+        <h2>入る。動かす。定着する。</h2>
+        <p class="section-lede">スタートのあと、短い待ちを挟んで表と数式バーが開く。矢印、Enter、Tab は、いつも使っている表計算と同じ感覚。</p>
+        <ol class="steps">
+          <li>
+            <div>
+              <h3>入る</h3>
+              <p>Google、または名前とメール。匿名のまま完了まで進まない。記録は公開しない。</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>動かす</h3>
+              <p>セルをクリックして参照を入れる。ドラッグで範囲を指定する。数式バーとグリッドは同じ内容を共有する。</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>定着</h3>
+              <p>同じ課題を、ヒントを減らしながら繰り返す。ノーヒントでできたときが、レッスンの完了。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="who">
+      <div class="wrap">
+        <p class="label">Audience</p>
+        <h2>毎週の表を任されている人へ。</h2>
+        <div class="split">
+          <article class="card">
+            <h3>向いている</h3>
+            <p>転記・照合・集計を任されている若手事務職。PC で本物に近いグリッドを動かしたい人。通勤中は型だけ先に掴みたい人。</p>
+          </article>
+          <article class="card">
+            <h3>いまは扱わない</h3>
+            <p>ピボット、フラッシュフィル、条件付き書式、PowerPoint。関数の全網羅と MOS 対策。効果を断定する「業務削減率」。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="close wrap" id="start">
+      <p class="label">今日の一歩</p>
+      <h2>名前を残して、表を開く。</h2>
+      <p class="lede">初版は、識別と学習の入口まで。シミュレーターはこれから厚くなる。先に入った人を、アーリーアダプターとして記録する。</p>
+      <div class="actions">
+        <a class="btn primary" href="https://work-allegro.kento-kaduno-lp.workers.dev">Work Allegro を開く</a>
+        <a class="btn secondary" href="https://github.com/kentoaine/work-allegro">実装リポジトリ</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Work Allegro · 見て終わりにしない。</span>
+      <span><a href="https://work-allegro.kento-kaduno-lp.workers.dev">アプリ</a></span>
+    </div>
+  </footer>
+
+  <div class="dock">
+    <a class="btn primary" href="https://work-allegro.kento-kaduno-lp.workers.dev">学習を始める</a>
+  </div>
+</body>
+</html>
